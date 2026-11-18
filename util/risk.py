@@ -31,7 +31,8 @@ Target = {
     "subscription fee" : 2,
     "charged automatically" : 3,
     "payment authorization" : 3
-}
+} #will read this text and give you a score
+#can be whole phrasees
 
 def score_text(text):
     matches = []
