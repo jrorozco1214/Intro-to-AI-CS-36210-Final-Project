@@ -1,0 +1,158 @@
+What We Believe
+Our goal is maximum inclusiveness of fanwork content.
+AO3 is run by the Organization for Transformative Works (OTW). We are committed to defending fanworks against legal challenges. We have legal resources and alliances on which we can draw. However, that is not a guarantee that the OTW can or will fight each battle. The OTW Board will take into account a variety of factors, both legal and otherwise, when responding to a legal challenge. More information is available on the OTW site.
+We do not sell any data that you post on, submit to, or share on OTW sites (archiveofourown.org, fanlore.org, and transformativeworks.org), and we do not include or accept paid advertisements from third parties.
+We strive to make our Terms of Service (TOS) readable. We have provided explanations for the more unusual legal terms, and answers to common questions are available in the TOS FAQ.
+Table of Contents for the Terms of Service (TOS)
+There are three parts to the AO3 Terms of Service. The General Principles are the first part of the TOS.
+
+General Principles (current section)
+General Principles Introduction
+
+General terms
+Updates to the Terms of Service
+Potential problems with AO3
+Content you access when using AO3
+What we do with Content
+What you can't do
+Registration and email addresses
+Age Policy
+Abuse Policy
+Content Policy
+Privacy Policy
+I. General Principles
+I.A. General terms
+Agreement: AO3 hosts and shares content created by fans, for fans. Our Content Policy and Privacy Policy are part of these Terms of Service (TOS). By submitting a work; bookmark; comment; tag; link; text, image, audio, or video file; username; fannish next-of-kin; Personal Information (such as an email address); or any other form of content ("Content") to the Archive of Our Own service (hereinafter "Service", "AO3", or "Archive"), or by creating an account and/or accessing Content on AO3, you affirm, confirm, and state that you comply with and assent to the TOS.
+
+Entirety of agreement: These Terms of Service constitute the entire agreement between you and the Organization for Transformative Works (OTW) and govern your use of AO3. They replace all prior agreements between you and the OTW concerning your use of AO3. They do not govern your use of any other OTW sites and/or projects, all of which are covered under separate agreements.
+
+Jurisdiction: The AO3 TOS, the relationship between you and the OTW, and all disputes arising out of or related to them shall be governed by the laws of the United States and specifically the State of New York, without regard to any conflict-of-law provisions. You and the OTW agree to submit to the personal and exclusive jurisdiction of the courts located within New York County (Manhattan), New York, and to waive any objection to the laying of venue there.
+
+Non-severability: The OTW's failure to enforce any part of the TOS will not waive the OTW's ability to enforce it. Any waiver with regard to a specific instance shall not constitute a waiver of any other breaches of the TOS, even with regard to the same user. If any provision of the TOS is found by a court of competent jurisdiction to be invalid, you agree that the court should give effect to the party's intentions as reflected in the provision, and that all other provisions of the TOS remain in full force and effect.
+
+Limitation on claims: You agree that, regardless of any statute or law to the contrary, any claim or cause of action arising out of or related to any use of AO3 or its TOS must be filed within one (1) year after such claim or cause of action arose or be forever barred.
+
+No assignment: These TOS are personal to you. You may not assign or transfer your rights or obligations under these TOS to any other person or entity, and any attempted assignment or transfer is void.
+
+I.B. Updates to the Terms of Service
+You can learn about changes to the TOS by visiting AO3. The TOS, including the Content Policy and Privacy Policy, may be modified at any time through the following process: Proposed changes will first be prominently disclosed on AO3 for a public comment period lasting at least two weeks. After the end of the comment period, proposed changes will be voted on by the OTW Board. If the OTW Board votes in favor, the changes will become effective when posted to the relevant Terms page(s). This is the only means by which the TOS may be altered. The TOS cannot be changed by emails or other communications with you.
+
+I.C. Potential problems with AO3
+The OTW provides services, including AO3, on an "as is" and "as available" basis. The OTW does not warrant (that is, does not make a legally binding promise) that our services will meet your requirements; that our services will be uninterrupted, timely, secure, or error-free; or that the results you get from using our services will be accurate, reliable, or satisfactory to you.
+
+If we learn of a breach which compromises the security or confidentiality of the Personal Information of AO3 users, we will notify affected users and relevant supervisory authorities as required by law as soon as practicable.
+
+Any material you access through AO3 in any way is at your own risk. You will be solely responsible for any damage or loss of data that results from accessing any such material.
+
+The OTW expressly disclaims all warranties of any kind, whether express or implied, including (but not limited to) the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. The TOS govern your use of AO3, and therefore no communication from anyone associated with the OTW will create any warranty that isn't expressly stated in the TOS.
+
+You expressly agree that, to the maximum extent permitted by law, the OTW shall not be liable to you for any damages of any kind (even if the OTW has been advised of the possibility of such damages) resulting from AO3, including but not limited to your use of or inability to use AO3; unauthorized access to or changes in Content or information you submit; and the actions and statements of third parties who use AO3.
+
+You agree that the OTW shall not be liable to you or any third party for any limitations on, or termination of, your access to AO3. The OTW may change, put on hiatus, restrict or prohibit access to, or end AO3 or parts of its services at any time.
+
+You agree that the OTW shall not be liable to you for any claim arising out of Content you make available, your connection to AO3, your use of AO3 or its TOS, or your violation of anyone else's rights. In other words, the OTW is not liable to you for allowing you to post, access, or download Content, or use or interact with AO3. The OTW does not assume whatever legal risks you face by posting, accessing, or doing other things with Content.
+
+AO3 is not intended to be used as a personal storage or file recovery service. You are solely responsible for backing up any Content that you submit to AO3. The OTW will not be liable for any lost or unrecoverable Content.
+
+I.D. Content you access when using AO3
+The OTW or users of its services may provide links to or content via sites that are owned or controlled by third parties, and may use such sites (including those identified here) to communicate information about the OTW and its sites. If you follow links away from AO3, you should review those sites' terms and privacy policies, which may differ from AO3's. The OTW has no control over any third-party sites or their terms of use or privacy policies, and you agree that the OTW is not responsible for and does not endorse their content, terms, or availability.
+
+Some of the Content displayed on or accessible via AO3 is not hosted on AO3 or by the OTW. Such content can include text, image, audio, or video files embedded from and/or hosted by third-party sites ("User-Embedded Content"). If you access a page that includes User-Embedded Content, the embedded file may share data with the hosted site as if you were on or at the hosted site. Although User-Embedded Content must comply with our Content Policy, it is not otherwise governed by these Terms of Service (including the AO3 Privacy Policy), and is instead governed by the terms of use or privacy policy of the service that hosts it. We reserve the right to provide an indicator to users that User-Embedded Content is present on or visible via your Content.
+
+You understand that the OTW does not prescreen Content or review it for purposes of compliance with the TOS. This includes (but is not limited to) a work's text, graphics, tags, comments, or any other material. Content, including User-Embedded Content, is the sole responsibility of the submitter. You understand that using AO3 may expose you to material that is offensive, atrocious, immoral, obscene, triggering, blasphemous, bigoted, erroneous, or objectionable in other ways.
+
+You recognize that the OTW does not endorse Content on AO3 in any way, except when such material appears as an official statement of the OTW. No members, volunteers, administrators, officers, or directors of the OTW are acting in an official capacity when they post fanworks, commentary, or other Content of the type generally provided by site users.
+
+The OTW is not liable to you for any Content to which you are exposed on or because of AO3.
+
+I.E. What we do with Content
+The OTW does not claim any copyright in or ownership of your Content. We repeat: we do not own your Content. Nothing in this agreement changes that in any way. However, running AO3 requires us to make copies, and backup copies, on servers that may be located anywhere around the world.
+
+You agree that we can make those copies and show your Content to other people. Specifically, by submitting Content, you grant the OTW a worldwide, royalty-free, nonexclusive license to make your Content available. "Making available" includes distributing, reproducing, performing, displaying, compiling, and modifying or adapting. Modifying or adapting here refers strictly to how your work is displayed, not how it is written, drawn, or otherwise created. User-provided tags may be modified or organized, which is a process we call tag wrangling.
+
+Subject to the next paragraph of this policy, this license exists only for as long as you choose to continue to include such Content on AO3. It will terminate within a reasonable time after you remove (or the OTW removes) such Content from AO3. We will always strive to make your Content unavailable to users as soon as possible should you choose to delete it. However, if the Content is not attached to an account you control, you may be unable to delete that Content. Although removed Content will not be publicly available through AO3, we may retain backup copies for longer periods for legal and disaster recovery purposes. These copies may be accessible to AO3 and OTW administrators. If you delete Content from AO3 or edit Content in a manner that overwrites Content that you had previously submitted, we cannot restore it at your request.
+
+You may provide Content to a part of AO3 that you do not completely control. For example, you may decide to Orphan a work; participate in a Challenge; comment on someone else's work; or comment on an official AO3 or OTW post, which may be subject to moderation. Where this is the case, by submitting Content to those parts of AO3, you agree to the rules for removing and retaining such Content on those parts of AO3.
+
+Some of the Content hosted on AO3 is imported via Open Doors. Open Doors' agreement with each collection's archivist is separate from AO3's TOS. If a work has been imported via Open Doors and its creator requests that the work be removed from AO3, we will remove it. If an archivist chooses to remove their imported collection, any imported works that have been claimed or Orphaned by their creators will remain on AO3.
+
+You acknowledge and agree that the OTW may preserve Content and may disclose Content if required to do so by law or in the good-faith belief that such preservation or disclosure is reasonably necessary to comply with legal processes; enforce the TOS; respond to claims that any Content violates the rights of third parties; or protect the rights, property, or personal safety of the OTW, users of the OTW's services, or the public. Refer to the Privacy Policy for details about when we may preserve and/or disclose your Personal Information.
+
+I.F. What you can't do
+You agree not to use AO3 (as well as the email addresses and URLs of OTW sites):
+
+to make available any Content that violates the Content Policy;
+
+to impersonate any person or entity (including, but not limited to, an AO3 or OTW representative or volunteer, or an AO3 function), or to falsely state or otherwise misrepresent your affiliation with a person or entity;
+
+to forge or otherwise manipulate identifiers (such as email headers or other information intended to route or authenticate Content) in order to disguise the origin of any Content transmitted to or through any OTW sites, servers, networks, or services;
+
+to make available any Content that a court has ruled constitutes infringement of a copyright, patent, trademark, or trade secret; or that violates any other rights of a third party (as consistent with the OTW's position on fanwork legality);
+
+to conduct any commercial activity, whether for direct or indirect commercial advantage, including (without limitation) making available any advertising, spam, or other solicitation, or scraping Content in order to commercialize it;
+
+to make available any material that contains software viruses or other computer code, files, or programs designed to interrupt, destroy, or limit the functionality of any computer, hardware, or telecommunications equipment;
+
+to interfere with or disrupt AO3, any OTW-hosted Content, or any services, sites, servers, or networks connected to OTW sites;
+
+to create an account if you are an Age-Barred Individual;
+
+to create an account if you are a resident or national of any country with which the U.S. has prohibited transactions by mandating a comprehensive trade embargo, as detailed by the Office of Foreign Assets Control; or
+
+to break any law that applies to you, including any rules or regulations having the force of law. As a general rule, AO3 follows U.S. law. Each user is responsible for knowing the laws of their own country.
+
+I.G. Registration and email addresses
+As part of your registration, you agree to provide an accurate and current email address and to update the address as necessary. If your email address is inaccurate or not current, we may suspend your account.
+
+By registering or otherwise using an email address in connection with AO3, you assert that the email address is yours and that we may lawfully communicate with you as otherwise provided in the TOS.
+
+I.H. Age Policy
+AO3 does not knowingly solicit or collect information from Age-Barred Individuals. Age-Barred Individuals are:
+
+individuals under the age of thirteen (13), and
+individuals under the age of sixteen (16) who are not old enough, in their country of residence or citizenship, to consent to the processing of personal data. This includes individuals under the age of sixteen (16) who are residents or citizens of:
+a European Union country where the processing of Special Categories of Personal Data from children of that age requires the consent of a parent or legal guardian, or
+any country (including a European Economic Area country) which does not allow the processing of personal data from children of that age without written permission from a parent or legal guardian.
+Age-Barred Individuals are not permitted to have an account or upload Content to AO3. By submitting Content to AO3, you confirm that you are not an Age-Barred Individual.
+
+If AO3 administrators determine that an Age-Barred Individual has created an account or uploaded Content, they may suspend or delete the account, hide or delete the Content, or take other appropriate action to address the matter.
+
+If you are a child under the age of thirteen (13) and not a resident or citizen of the European Union, you may ask your parent or legal guardian to upload your Content through their account.
+
+I.I. Abuse Policy
+We do not prescreen Content for violations of the Terms of Service, including violations of the Content Policy. Complaints are investigated only when they are submitted through the appropriate channels and with the appropriate information.
+
+Answers to common questions about the Abuse Policy can be found in the TOS FAQ.
+
+Submitting a complaint
+Complaints may be submitted to the Policy & Abuse committee (PAC) via the Policy & Abuse reporting form, except for Digital Millennium Copyright Act (DMCA) notices filed by the copyright owner or their legal representative. DMCA notices must be submitted to the Legal committee and are not governed by the Abuse Policy. Refer to the DMCA Policy for more information.
+
+Treatment of complaints
+Complaints are covered by the Privacy Policy and processed by PAC in accordance with the Policy & Abuse Confidentiality Policy. Responses to complaints will be provided at the discretion of the OTW, in accordance with the Privacy Policy and other applicable terms of these TOS.
+
+Resolution of complaints
+When AO3 administrators determine that Content needs to be removed, it may be hidden from public view or removed from AO3. If the Content is a Work (defined as Content created via the New Work or Import Work forms, or imported via Open Doors) and the creator provided valid contact information, we will inform the creator as soon as possible.
+
+If the Content that needs to be removed is a Work that includes potentially legitimate fanwork, the default will be to hide the Work. The Policy & Abuse committee has sole discretion to determine necessary exceptions to this default rule, which may include repeated violations of the TOS, any violations of the Illegal and Inappropriate Content Policy, or any circumstances where the OTW reasonably believes that the Content is unlawful, including when it contains a true threat.
+
+When Content (whether a Work or otherwise) is hidden from public view, AO3 administrators may identify the nature of the problem with the Content and set a deadline for voluntary removal of the violating material. If the creator does not remove that material within the given deadline, AO3 administrators may permanently remove the Content. At the discretion of the Policy & Abuse committee, the creator may have the option to resubmit any non-violating material that was also removed.
+
+AO3 administrators may also determine that tags need to be added to or edited on a Work, and may add or edit those tags. For more information, please refer to the Mandatory Tags Policy.
+
+Non-Work Content, or any Content without valid contact information, that violates the TOS may be immediately removed.
+
+Penalties
+Violations of the TOS may result in warnings or suspensions ("penalties") for all accounts owned by the offending user. The determination of appropriate penalties, including the length of any suspensions, is subject to the discretion of the Policy & Abuse committee. PAC's discretion will be informed by the nature of the violation and the behavior of the user. For more information, please refer to the TOS FAQ.
+
+The removal of Content imported via Open Doors will not usually result in a penalty for the archivist or creator, except for violations of Subsection II.K.1 of the Content Policy.
+
+We may determine that we need to remove Content to resolve a threatened or pending lawsuit or to mitigate other liability. If so, we will remove the Content. Unless said Content was submitted by an Age-Barred Individual or otherwise violates the TOS, removal for such reasons will not lead to a suspension.
+
+A suspended user's non-violating Content will not be automatically removed unless the user is an Age-Barred Individual or has violated the Illegal and Inappropriate Content Policy. Suspended users retain the right to delete or Orphan their fanworks by contacting AO3 administrators.
+
+A suspended user may not post or edit Content or create an account while they are suspended. A user who was suspended solely due to age may post Content or create an account once they are no longer an Age-Barred Individual.
+
+Appeals
+The complainant or the subject of a complaint may appeal a decision to the Policy & Abuse committee, in which case it will be reviewed by an additional PAC administrator. The original decision will remain in effect while an appeal is being reviewed. We will attempt to resolve appeals as speedily as possible, but we cannot guarantee any particular timeframe for a response. PAC's decisions are final.
+
+Effective: November 19, 2024
