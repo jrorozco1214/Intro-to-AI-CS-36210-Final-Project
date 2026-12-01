@@ -1,0 +1,25 @@
+TERMS OF SERVICE AND END USER LICENSE AGREEMENT
+
+1. ACCEPTANCE OF TERMS
+By accessing, browsing, creating an account, or continuing to use this platform, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service and all additional terms and policies referenced herein. Your continued use constitutes binding acceptance of any future modifications. We reserve the right to update, modify, or replace any part of these terms at any time without prior notice to you. It is your sole responsibility to review this agreement periodically for changes.
+
+2. ACCOUNT REGISTRATION AND SUSPENSION
+To access certain features, you must create an account and provide accurate personal information. We reserve the absolute right to suspend account access, revoke access, or permanently deactivate your account at any time, for any reason or no reason, at our sole discretion and without notice or liability. Upon suspension or termination, all licenses granted to you immediately cease, and we may permanently delete all files, data, and content associated with your account without obligation to provide a backup or refund.
+
+3. PAYMENT METHOD, RECURRING BILLING, AND NO REFUNDS
+If you purchase a subscription or paid feature, you authorize us to automatically charge your designated payment method on a recurring basis without further notice or consent. All fees, charges, and transactions are final and strictly non-refundable under all circumstances, even if your account is suspended or terminated prior to the end of your billing cycle. We may alter subscription pricing or introduce new fees at any time, and your continued use after such changes constitutes your agreement to pay the adjusted amounts.
+
+4. DATA COLLECTION, LOCATION DATA, AND MARKETING RIGHTS
+By using our services, you expressly agree that we may collect, store, process, and track your personal information, usage activity, device identifiers, and precise location data. You grant us an irrevocable, perpetual, worldwide, royalty-free license to use, reproduce, modify, distribute, and share your personal information and user-generated content with third-party partners for marketing, advertising, analytics, and commercial purposes. Any feedback, suggestions, or ideas you submit become our exclusive property without compensation to you.
+
+5. DISCLAIMER OF WARRANTIES
+THE PLATFORM AND ALL SERVICES ARE PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WE DISCLAIM ALL WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND UNINTERRUPTED OR ERROR-FREE OPERATION. WE DO NOT WARRANT THAT THE SERVICE WILL BE SECURE OR FREE FROM VIRUSES, DATA LOSS, OR UNAUTHORIZED ACCESS.
+
+6. LIMITATION OF LIABILITY
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, USE, OR GOODWILL, ARISING OUT OF OR RELATING TO YOUR ACCESS OR USE OF THE SERVICE, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. OUR TOTAL AGGREGATE LIABILITY FOR ANY CLAIM ARISING OUT OF THESE TERMS SHALL NOT EXCEED TEN DOLLARS ($10.00).
+
+7. INDEMNIFICATION
+You agree to defend, indemnify, and hold harmless the platform, its affiliates, officers, directors, employees, and agents from and against any and all claims, damages, obligations, losses, liabilities, costs, or expenses arising from: (a) your use of and access to the service; (b) your violation of any term of this agreement; (c) your violation of any third-party right, including privacy or intellectual property rights; or (d) any claim that your content caused damage to a third party.
+
+8. BINDING ARBITRATION AND CLASS ACTION WAIVER
+PLEASE READ THIS SECTION CAREFULLY AS IT AFFECTS YOUR LEGAL RIGHTS. You and we agree that any dispute, claim, or controversy arising out of or relating to these terms shall be resolved exclusively through final and binding individual arbitration rather than in court. YOU HEREBY WAIVE ANY RIGHT TO A JURY TRIAL AND WAIVE THE RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT, CLASS-WIDE ARBITRATION, OR ANY OTHER REPRESENTATIVE LEGAL PROCEEDING AGAINST US.
