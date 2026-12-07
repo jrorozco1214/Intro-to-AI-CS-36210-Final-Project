@@ -1,40 +1,40 @@
+from pathlib import Path
 from pypdf import PdfReader
+import docx
 
-def read_txt(path):
-    with open(path, "r", encoding="utf-8") as file:
-        return file.read()
 
-def read_pdf(path):
-    reader = PdfReader(path)
+def read_document(file_path: str | Path) -> str:
+    """Read text from .txt, .pdf, or .docx agreement files."""
+    path = Path(file_path)
+    if not path.exists():
+        raise FileNotFoundError(f"File not found: {path}")
 
-    text = []
+    ext = path.suffix.lower()
 
-    for page in reader.pages:
-        text.append(page.extract_text())
+    if ext == ".txt":
+        return path.read_text(encoding="utf-8", errors="replace")
 
-    return "\n".join(text)
+    if ext == ".pdf":
+        reader = PdfReader(str(path))
+        pages = [page.extract_text() or "" for page in reader.pages]
+        return "\n\n".join(pages)
 
-def read_chunks(path, chunk_size = 250):
-    chunks = []
-    curr = []
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for i, line in enumerate(f, 1):
-            curr.append(line)
-            if i % chunk_size == 0:
-                chunks.append("".join(curr))
-                curr = []
-        if curr:
-            chunks.append("".join(curr))
-    return chunks
+    if ext == ".docx":
+        doc = docx.Document(str(path))
+        parts: list[str] = []
+        for p in doc.paragraphs:
+            if p.text.strip():
+                parts.append(p.text.strip())
+        for table in doc.tables:
+            for row in table.rows:
+                row_text = " | ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
+                if row_text:
+                    parts.append(row_text)
+        return "\n\n".join(parts)
 
-def read_pdf_chunks(path, pages_per_chunk=3):
-    reader = PdfReader(path)
-    chunks, curr = [], []
-    for i, page in enumerate(reader.pages, 1):
-        curr.append(page.extract_text() or "")
-        if i % pages_per_chunk == 0:
-            chunks.append("\n".join(curr))
-            curr = []
-    if curr:
-        chunks.append("\n".join(curr))
-    return chunks
+    raise ValueError(f"Unsupported file type '{ext}'. Expected .txt, .pdf, or .docx.")
+
+
+if __name__ == "__main__":
+    sample = read_document("sample_agreement.txt")
+    print(f"Loaded {len(sample)} characters.")
