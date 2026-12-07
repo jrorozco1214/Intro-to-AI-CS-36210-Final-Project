@@ -22,11 +22,15 @@ def upload_file():
     text = file.read().decode("utf-8")
 
     #the function call to pass the text
-    testRun(text)
+    resultingTuple = testRun(text)
 
-    print(text)
+    print("The resulting tuple is ")
+    print(resultingTuple)
 
-    return ""
+    #converting to a list to be serializable
+    convertedDate = [list(item) for item in resultingTuple]
+
+    return jsonify({"Found Words": convertedDate})
 
 if __name__ == "__main__":
     app.run(debug=True)

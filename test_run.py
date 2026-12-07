@@ -13,10 +13,24 @@ def testRun(fileText):
 
     score, matches = risk.score_text(text)
 
+    #the list that will store the result
+    resultList = []
+    resultList.append(f"Risk score: {score}")
+
     print("Risk Score:", score)
 
     for phrase, weight in matches:
         print(f"Found: {phrase}")
+        resultList.append(f"Found: {phrase}")
+
+    result = " \n".join(resultList)
+
+    #an array of tuples that contains all the highlighed words and their scores
+    matches.insert(0, ('Risk score: ', score))
+
+    print(matches)
+
+    return matches
 
 def checkFilePath(filePath):
 
