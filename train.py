@@ -1,78 +1,107 @@
-import os
+from pathlib import Path
 import joblib
-import util.read as read
-import util.clean as clean
-from util.logistic import LogisticReg
+import pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer,ENGLISH_STOP_WORDS
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, roc_auc_score
 from sklearn.model_selection import train_test_split
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import classification_report
-import numpy as np
+from sklearn.pipeline import Pipeline
 
 
-def load_folder(folder_path, label):
-    texts, labels = [], []
-    for filename in os.listdir(folder_path):
-        filepath = os.path.join(folder_path, filename)
-        if filename.endswith(".txt"):
-            chunks = read.read_chunks(filepath)
-        elif filename.endswith(".pdf"):
-            chunks = read.read_pdf_chunks(filepath, pages_per_chunk=3)
-        else:
-            continue
-        cleaned_txt = " ".join(clean.clean_text(c) for c in chunks)
-        texts.append(cleaned_txt)
-        labels.append(label)
-    return texts, labels
+allowed_stop_words = sorted(set(ENGLISH_STOP_WORDS) - {"no","not","nor","never","without","within","under","above","before",
+                                                       "after","any","all","each","every","other","only","same","such","sole",
+                                                       "waiver","waive"})
 
-# def load_folder(folder_path, label):
-#     texts, labels = [], []
-#     for filename in os.listdir(folder_path):
-#         filepath = os.path.join(folder_path, filename)
-#         if filename.endswith(".txt"):
-#             chunks = read.read_chunks(filepath, chunk_size=60)
-#         elif filename.endswith(".pdf"):
-#             chunks = read.read_pdf_chunks(filepath, pages_per_chunk=1)
-#         else:
-#             continue
-
-#         for c in chunks:
-#             cleaned = clean.clean_text(c)
-#             if cleaned.strip():
-#                 texts.append(cleaned)
-#                 labels.append(label)
-#     return texts, labels
+def normalize_label(val: object) -> str:
+    s = str(val).strip().lower().replace("_", "-")
+    if s in {"malicious", "1", "true", "yes"}:
+        return "malicious"
+    if s in {"non-malicious", "nonmalicious", "benign", "0", "false", "no"}:
+        return "non-malicious"
+    raise ValueError(f"Unrecognized label value: {val!r}")
 
 
-mal_texts, mal_labels = load_folder("data/malicious", 1)
-safe_texts, safe_labels = load_folder("data/non_malicious", 0)
+def train_model(
+    csv_path: str | Path = "labeled_paragraphs.csv",
+    model_path: str | Path = "model/agreement_classifier.joblib",
+    test_size: float = 0.2,
+    random_state: int = 42,
+) -> Pipeline:
+    df = pd.read_csv(csv_path)
+    required_cols = {"documentID", "paragraphID", "text", "label"}
+    missing = required_cols - set(df.columns)
+    if missing:
+        raise ValueError(f"CSV missing required columns: {sorted(missing)}")
 
-x = mal_texts + safe_texts
-y = np.array(mal_labels + safe_labels)
+    df = df.dropna(subset=["text", "label"]).copy()
+    df["text"] = df["text"].astype(str).str.strip()
+    df = df[df["text"] != ""]
+    df["label"] = df["label"].map(normalize_label)
 
-X_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42, stratify=y)
+    if len(df) < 10:
+        raise ValueError("Need at least 10 labeled paragraphs to train a split model.")
 
-tdidf = TfidfVectorizer(ngram_range=(1,3), max_features=1000, sublinear_tf=True, min_df=2, max_df=0.85)
-X_train_tdidf = tdidf.fit_transform(X_train).toarray()
-X_test_tdidf = tdidf.transform(X_test).toarray()
+    unique_docs = df["documentID"].nunique()
+    if unique_docs >= 5 and df["label"].nunique() == 2:
+        docs = df[["documentID", "label"]].drop_duplicates("documentID")
+        train_docs, test_docs = train_test_split(
+            docs["documentID"],
+            test_size=test_size,
+            random_state=random_state,
+            stratify=docs["label"] if docs["label"].value_counts().min() >= 2 else None,
+        )
+        train_df = df[df["documentID"].isin(train_docs)]
+        test_df = df[df["documentID"].isin(test_docs)]
+    else:
+        stratify_target = df["label"] if df["label"].value_counts().min() >= 2 else None
+        train_df, test_df = train_test_split(
+            df,
+            test_size=test_size,
+            random_state=random_state,
+            stratify=stratify_target,
+        )
 
-clf = LogisticReg(lr=3.0, epochs=5000, λ=0.0005)
-clf.plug(X_train_tdidf, y_train)
+    pipeline = Pipeline(
+        [
+            (
+                "tfidf",
+                TfidfVectorizer(
+                    ngram_range=(2, 3),
+                    stop_words = allowed_stop_words,
+                    min_df=2,
+                    max_df=0.85,
+                    sublinear_tf=True,
+                    token_pattern=r"(?u)\b\[?[A-Za-z0-9_]+\]?\b",
+                ),
+            ),
+            (
+                "clf",
+                LogisticRegression(
+                    C=2.0,
+                    max_iter=1000,
+                    class_weight="balanced",
+                    random_state=random_state,
+                ),
+            ),
+        ]
+    )
 
-predictions = clf.predict(X_test_tdidf)
-print(classification_report(y_test, predictions, target_names=["Non-Malicious", "Malicious"]))
+    pipeline.fit(train_df["text"], train_df["label"])
 
-feature_names = np.array(tdidf.get_feature_names_out())
-top_20_idx = np.argsort(clf.weights)[::-1][:50]
+    if len(test_df) > 0:
+        y_true = (test_df["label"] == "malicious").astype(int)
+        y_prob = pipeline.predict_proba(test_df["text"])[:, list(pipeline.classes_).index("malicious")]
+        y_pred = pipeline.predict(test_df["text"])
+        print(classification_report(test_df["label"], y_pred, digits=4))
+        if y_true.nunique() > 1:
+            print(f"Paragraph ROC-AUC: {roc_auc_score(y_true, y_prob):.4f}")
 
-with open("results/list.txt", "w", encoding="utf-8") as f:
-    print("\n=== Top 50 Risk-Driving Phrases Found ===", file=f)
-    for rank, idx in enumerate(top_20_idx, 1):
-        if clf.weights[idx] > 0:
-            print(f"{rank:2d}. {feature_names[idx]} (impact: {clf.weights[idx]:.4f})", file=f)
+    out_path = Path(model_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(pipeline, out_path)
+    print(f"Saved trained model to {out_path}")
+    return pipeline
 
-print("Saved output to output.txt")
 
-os.makedirs("models", exist_ok=True)
-joblib.dump(tdidf, "models/tfidf.joblib")
-joblib.dump(clf, "models/clf.joblib")
-print("\nSaved models/tfidf.joblib and models/clf.joblib")
+if __name__ == "__main__":
+    train_model("labeled_paragraphs.csv", "model/agreement_classifier.joblib")
