@@ -1,19 +1,47 @@
 Label: malicious
-Risk Probability: 0.5561 (55.61%)
-Paragraphs Analyzed: 152 (Max Paragraph Risk: 65.36%)
+Risk Probability: 0.6718 (67.18%)
+Paragraphs Analyzed: 159 (Max Paragraph Risk: 84.66%)
 
 Top 20 Malicious Words/Phrases:
 Rank | Phrase | Weight | Contribution %
 ----------------------------------------------------
- 1    not responsible  +1.3103  22.68%
- 2    reproduce modify  +1.2402  11.86%
- 3    any time  +3.0788  9.78%
- 4    use reproduce modify  +0.8402  8.71%
- 5    without notice  +2.0545  8.41%
- 6    other people  +0.3914  5.95%
- 7    any time without  +1.1379  5.17%
- 8    time without notice  +0.8242  4.10%
- 9    services any time  +0.8307  4.02%
-10    services content  +0.3406  1.38%
-11    using services  +0.2369  0.92%
-12    technology software  +0.0185  0.12%
+Grouped Malicious Clause Findings:
+[Arbitration & Class Action Waiver] Matched: class action, binding arbitration, arbitration
+  -> The contract waives rights to legal arbitration or class action participation, which can limit your ability to pursue collective or court remedies.
+
+[Unilateral Terms & Non-Refundable Billing] Matched: non refundable, any time, sole discretion, without notice
+  -> The agreement may permit unilateral changes, broad discretion, or non-refundable charges with limited advance notice.
+
+[Automatic Renewal & Cancellation Traps] Matched: cancellation fee
+  -> The contract may automatically renew into a new paid term unless you cancel within a specific window, or charge fees to cancel.
+
+[Broad Liability & Indemnity Shifting] Matched: indemnify and hold harmless, hold harmless, limitation of liability, indirect damages
+  -> You may be required to cover legal costs or damages for the other party, while their financial liability to you is capped or excluded.
+
+[Content Licensing & Intellectual Property Rights] Matched: royalty free, sublicense, assign this agreement
+  -> You could be granting broad, lasting rights to use or sublicense content or submissions, or allowing the agreement to be transferred to another party without your consent.
+
+[Governing Law & Distant Jurisdiction] Matched: laws of the state
+  -> Disputes may be governed by a specific state or country's laws and require filing claims in a distant jurisdiction, increasing legal friction.
+
+----------------------------------------------------
+ 1    arbitration agreement  +1.3014  3.57%
+ 2    sole discretion  +2.5969  2.33%
+ 3    individual basis  +1.0510  1.89%
+ 4    representative action  +0.9888  1.82%
+ 5    jury trial  +1.5508  1.52%
+ 6    extent permitted  +2.4252  1.51%
+ 7    any party  +1.6846  1.16%
+ 8    class action  +2.5010  1.09%
+ 9    without notice  +2.0545  1.08%
+10    any claim  +1.2158  1.06%
+11    fullest extent  +1.1459  1.01%
+12    class collective  +0.4851  0.97%
+13    any time  +3.0788  0.95%
+14    class member  +0.8567  0.81%
+15    plaintiff class  +0.8567  0.81%
+16    plaintiff class member  +0.8567  0.81%
+17    extent permitted law  +1.4436  0.81%
+18    liable any  +1.3826  0.73%
+19    shall no  +1.1706  0.72%
+20    payment method  +1.6301  0.71%
