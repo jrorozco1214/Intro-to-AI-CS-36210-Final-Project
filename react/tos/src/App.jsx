@@ -7,7 +7,7 @@ import axios from 'axios';
 //here is where our text will be processed from the front end
 
 
-const DropZone = ({handleSwitch, setReadText, setHighlightedWords, setIsProcessing}) => {
+const DropZone = ({handleSwitch, setReadText, setHighlightedWords, setIsProcessing, setFileHeaders}) => {
 
   //when we call on onDrop event that will be passed as a parameter into the useCallback function
   //whenever we call on onDrop event that will be passed as a parameter into the useCallback function
@@ -46,10 +46,11 @@ const DropZone = ({handleSwitch, setReadText, setHighlightedWords, setIsProcessi
     try {
       const response = await axios.post('http://127.0.0.1:5000/uploadfile', formData);
 
-      console.log("Made back from teh front")
-      console.log(response.data);
+      console.log("Made back from teh front");
+      console.log(response);
 
       setHighlightedWords(response.data["Found Words"]);
+      setFileHeaders(response.data["Headers of Results"]);
 
       handleSwitch();
 
@@ -59,7 +60,7 @@ const DropZone = ({handleSwitch, setReadText, setHighlightedWords, setIsProcessi
     } finally {
       setIsProcessing(false);
     }
-  },[handleSwitch, setReadText, setHighlightedWords, setIsProcessing])
+  },[handleSwitch, setReadText, setHighlightedWords, setIsProcessing, setFileHeaders])
 
 
   const {getRootProps, getInputProps} = useDropzone({onDrop});
@@ -90,81 +91,206 @@ const ProcessingPage = () => {
 }
 
 //here is where our result page will be of the readings
-const ResultPage = ({readText, highlightedWords, handleBackToMain}) => {
+//Ai was used for this part of the project to figure out how to highlight text and display a tooltip with it
 
-  // Get the total risk score
-  const riskScore = highlightedWords[0][1];
+const ResultPage = ({ readText, highlightedWords, handleBackToMain, fileHeaders }) => {
 
-  // Remove the total risk score from the array
-  const wordsToHighlight = highlightedWords.slice(1);
+    // Convert backend headers into readable text
+    const headerText = Array.isArray(fileHeaders)
+        ? fileHeaders.join("\n")
+        : String(fileHeaders ?? "");
 
-  // Split the text while keeping the matching phrases
-  const phrases = wordsToHighlight.map(item => item[0]);
+    // Extract document analysis information
+    const label =
+        headerText.match(/Label:\s*(.+)/i)?.[1]?.trim() ?? "Unknown";
 
-  // Create a regular expression to find all matching phrases
-  const regex = new RegExp(
-    `(${phrases.map(phrase =>
-      phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    ).join('|')})`,
-    'gi'
-  );
+    const riskProbability =
+        headerText.match(/Risk Probability:.*?\(([\d.]+%?)\)/i)?.[1] ?? "N/A";
 
-  // Split the original text into matching and non-matching pieces
-  const textParts = readText.split(regex);
+    const paragraphsAnalyzed =
+        headerText.match(/Paragraphs Analyzed:\s*(\d+)/i)?.[1] ?? "N/A";
 
-  return (
-    <div className="results-container">
+    const maxParagraphRisk =
+        headerText.match(/Max Paragraph Risk:\s*([\d.]+%?)/i)?.[1] ?? "N/A";
 
-      <div className="results-header">
-        <h1>Terms and Conditions Analysis</h1>
-        <p>Review your document and identify potentially risky clauses.</p>
-      </div>
 
-      <div className="risk-card">
-        <h2>Total Risk Score</h2>
-        <div className="risk-score">{riskScore}</div>
-        <p>Overall document risk assessment</p>
-      </div>
+    // Extract phrase, weight, and contribution from backend strings
+    const wordsToHighlight = (Array.isArray(highlightedWords) ? highlightedWords : [])
+        .map(item => {
 
-      <div className="document-container">
-        <h2>Document Analysis</h2>
-        <p className="document-description">
-          Highlighted phrases indicate potentially risky terms.
-          Hover over a phrase to see its risk score.
-        </p>
+            // Each backend row contains:
+            // Rank | Phrase | Weight | Contribution
 
-        <div className="document-text">
-          {textParts.map((part, index) => {
+            if (typeof item === "string") {
 
-            // Check whether this piece matches one of our phrases
-            const match = wordsToHighlight.find(
-              item => item[0].toLowerCase() === part.toLowerCase()
-            );
+                const match = item.match(
+                    /^\s*\d+\s+(.+?)\s+([+-]?\d+\.\d+)\s+([\d.]+%)\s*$/
+                );
 
-            if (match) {
-              return (
-                <span
-                  key={index}
-                  className="highlighted-phrase"
-                  title={`Risk Score: ${match[1]}`}
-                >
-                  {part} ({match[1]})
-                </span>
-              );
+                if (!match) {
+                    console.log("Could not parse phrase:", item);
+                    return null;
+                }
+
+                return {
+                    phrase: match[1].trim(),
+                    weight: match[2],
+                    contribution: match[3]
+                };
             }
 
-            return <span key={index}>{part}</span>;
+            return null;
+        })
+        .filter(item => item !== null);
 
-          })}
+
+    // Sort phrases by length so longer phrases are matched first
+    const phrases = wordsToHighlight
+        .map(item => item.phrase)
+        .sort((a, b) => b.length - a.length);
+
+
+    // Escape special regex characters in phrases
+    const escapedPhrases = phrases.map(phrase =>
+        phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    );
+
+
+    // Create regex to locate phrases throughout the document
+    const regex = escapedPhrases.length > 0
+        ? new RegExp(`(${escapedPhrases.join("|")})`, "gi")
+        : null;
+
+
+    // Split document while preserving matching phrases
+    const textParts = regex && readText
+        ? readText.split(regex)
+        : [readText ?? ""];
+
+
+    console.log("Parsed highlighted phrases:", wordsToHighlight);
+
+
+    return (
+        <div className="results-container">
+
+            <div className="results-header">
+                <h1>Terms and Conditions Analysis</h1>
+                <p>Review your document and identify potentially risky clauses.</p>
+            </div>
+
+
+            <div className="document-container">
+
+                <h2>Document Analysis</h2>
+
+
+                {/* Analysis Statistics */}
+
+                <div className="file-header-details">
+
+                    <div className="header-detail">
+                        <h3>Classification</h3>
+
+                        <div className={`risk-score ${label.toLowerCase()}`}>
+                            {label}
+                        </div>
+                    </div>
+
+
+                    <div className="header-detail">
+                        <h3>Risk Probability</h3>
+
+                        <div className="risk-score">
+                            {riskProbability}
+                        </div>
+                    </div>
+
+
+                    <div className="header-detail">
+                        <h3>Paragraphs Analyzed</h3>
+
+                        <div className="risk-score">
+                            {paragraphsAnalyzed}
+                        </div>
+                    </div>
+
+
+                    <div className="header-detail">
+                        <h3>Max Paragraph Risk</h3>
+
+                        <div className="risk-score">
+                            {maxParagraphRisk}
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <p className="document-description">
+                    Highlighted phrases indicate potentially risky terms.
+                    Hover over a highlighted phrase to see its weight and contribution.
+                </p>
+
+
+                {/* Original Uploaded Document */}
+
+                <div className="document-text">
+
+                    {textParts.map((part, index) => {
+
+                        const match = wordsToHighlight.find(
+                            item => item.phrase.toLowerCase() === part.toLowerCase()
+                        );
+
+
+                        if (match) {
+
+                            return (
+                                <span
+                                    key={index}
+                                    className="highlighted-phrase"
+                                >
+                                    {part}
+
+                                    <span className="phrase-tooltip">
+                                        Weight: {match.weight}
+                                        <br />
+                                        Contribution: {match.contribution}
+                                    </span>
+
+                                </span>
+                            );
+
+                        }
+
+
+                        return (
+                            <span key={index}>
+                                {part}
+                            </span>
+                        );
+
+                    })}
+
+                </div>
+
+            </div>
+
+
+            {/* Return to Upload Page */}
+
+            <button
+                type="button"
+                className="back-button"
+                onClick={handleBackToMain}
+            >
+                Go back to the main screen
+            </button>
+
         </div>
-      </div>
-
-      <button type = "button" className="back-button" onClick={handleBackToMain}>
-        Go back to the main screen
-      </button>
-    </div>
-  );
-}
+    );
+};
 
 function App() {
 
@@ -172,6 +298,7 @@ function App() {
   const[isProcessing, setIsProcessing] = useState(false);
   const[readText, setReadText] = useState('');
   const[highlightedWords, setHighlightedWords] = useState([]);
+  const[fileHeaders, setFileHeaders] = useState([]);
 
 
   console.log(readText);
@@ -197,10 +324,12 @@ function App() {
            setReadText = {setReadText}
            setHighlightedWords = {setHighlightedWords}
            setIsProcessing = {setIsProcessing}
+           setFileHeaders = {setFileHeaders}
            />  
         ) : (
           <ResultPage readText={readText}
           highlightedWords={highlightedWords}
+          fileHeaders={fileHeaders}
           handleBackToMain={handleBackToMain}
           />
         )

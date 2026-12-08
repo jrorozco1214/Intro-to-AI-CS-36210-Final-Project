@@ -2,7 +2,6 @@ import os
 
 import util.clean as clean
 import util.read as read
-import util.risk as risk
 
 def testRun(fileText):
     #text = read.read_txt(filePath)

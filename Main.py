@@ -22,8 +22,6 @@ def compute_document_risk(para_probs: np.ndarray, high_risk_cutoff: float = 0.50
     return float(np.clip(0.45 * max_prob + 0.35 * elevated_mean + 0.20 * mean_prob, 0.0, 1.0))
 
 
-
-
 def extract_top_malicious_phrases(
     pipeline,
     cleaned_paragraphs: list[str],
@@ -85,17 +83,67 @@ def extract_top_malicious_phrases(
     return selected
 
 
+# def analyze_agreement(
+#     input_file: str | Path,
+#     model_path: str | Path = DEFAULT_MODEL_PATH,
+#     output_file: str | Path = "output.txt",
+#     threshold: float = 0.50,
+# ) -> None:
+#     pipeline = joblib.load(model_path)
+#     raw_text = read_document(input_file)
+#     paragraphs = split_into_paragraphs(raw_text, min_words=4)
+#     if not paragraphs:
+#         paragraphs = [raw_text]
+
+#     cleaned_paragraphs = [clean_text(p) for p in paragraphs]
+#     cleaned_paragraphs = [c for c in cleaned_paragraphs if c]
+
+#     clf = pipeline.named_steps["clf"]
+#     malicious_idx = list(clf.classes_).index("malicious")
+#     para_probs = pipeline.predict_proba(cleaned_paragraphs)[:, malicious_idx]
+
+#     risk_prob = compute_document_risk(para_probs)
+#     label = "malicious" if risk_prob >= threshold else "non-malicious"
+
+#     top_phrases = extract_top_malicious_phrases(
+#         pipeline=pipeline,
+#         cleaned_paragraphs=cleaned_paragraphs,
+#         para_probs=para_probs,
+#         top_n=20,
+#     )
+
+#     lines = [
+#         f"Document: {Path(input_file).name}",
+#         f"Label: {label}",
+#         f"Risk Probability: {risk_prob:.4f} ({risk_prob * 100:.2f}%)",
+#         f"Paragraphs Analyzed: {len(cleaned_paragraphs)} (Max Paragraph Risk: {np.max(para_probs) * 100:.2f}%)",
+#         "",
+#         "Top 20 Malicious Words/Phrases:",
+#         "Rank | Phrase | Weight | Contribution %",
+#         "-" * 52,
+#     ]
+
+#     for rank, (phrase, weight, pct) in enumerate(top_phrases, start=1):
+#         lines.append(f"{rank:2d}    {phrase}  {weight:+.4f}  {pct:.2f}%")
+
+#     if not top_phrases:
+#         lines.append("No positive-weight malicious n-grams detected in this document.")
+
+#     out_path = Path(output_file)
+#     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+#     print(f"Wrote analysis to {out_path}")
+
 def analyze_agreement(
-    input_file: str | Path,
+    rawText: str,
     model_path: str | Path = DEFAULT_MODEL_PATH,
     output_file: str | Path = "output.txt",
     threshold: float = 0.50,
 ) -> None:
     pipeline = joblib.load(model_path)
-    raw_text = read_document(input_file)
-    paragraphs = split_into_paragraphs(raw_text, min_words=4)
+    #raw_text = read_document(input_file)
+    paragraphs = split_into_paragraphs(rawText, min_words=4)
     if not paragraphs:
-        paragraphs = [raw_text]
+        paragraphs = [rawText]
 
     cleaned_paragraphs = [clean_text(p) for p in paragraphs]
     cleaned_paragraphs = [c for c in cleaned_paragraphs if c]
@@ -115,7 +163,6 @@ def analyze_agreement(
     )
 
     lines = [
-        f"Document: {Path(input_file).name}",
         f"Label: {label}",
         f"Risk Probability: {risk_prob:.4f} ({risk_prob * 100:.2f}%)",
         f"Paragraphs Analyzed: {len(cleaned_paragraphs)} (Max Paragraph Risk: {np.max(para_probs) * 100:.2f}%)",
@@ -135,26 +182,30 @@ def analyze_agreement(
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote analysis to {out_path}")
 
+    return lines
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Classify an agreement and export top malicious phrases.")
-    parser.add_argument("input_file", help="Path to .txt, .pdf, or .docx agreement")
-    parser.add_argument(
-        "--model",
-        default=str(DEFAULT_MODEL_PATH),
-        help="Path to trained joblib model (default: model/agreement_classifier.joblib next to Main.py)",
+
+def main(rawText) -> None:
+    # parser = argparse.ArgumentParser(description="Classify an agreement and export top malicious phrases.")
+    # parser.add_argument("input_file", help="Path to .txt, .pdf, or .docx agreement")
+    # parser.add_argument(
+    #     "--model",
+    #     default=str(DEFAULT_MODEL_PATH),
+    #     help="Path to trained joblib model (default: model/agreement_classifier.joblib next to Main.py)",
+    # )
+    # parser.add_argument("--output", default="output/output.txt", help="Path to output text report")
+    # parser.add_argument("--threshold", type=float, default=0.60, help="Risk probability threshold for malicious")
+    # args = parser.parse_args()
+
+    resultLines = analyze_agreement(
+        rawText= rawText,
+        model_path=str(DEFAULT_MODEL_PATH),
+        output_file=str('output.txt'),
+        threshold=0.50,
     )
-    parser.add_argument("--output", default="output/output.txt", help="Path to output text report")
-    parser.add_argument("--threshold", type=float, default=0.60, help="Risk probability threshold for malicious")
-    args = parser.parse_args()
 
-    analyze_agreement(
-        input_file=args.input_file,
-        model_path=args.model,
-        output_file=args.output,
-        threshold=args.threshold,
-    )
+    return resultLines
 
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
