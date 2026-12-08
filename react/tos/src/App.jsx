@@ -44,7 +44,7 @@ const DropZone = ({handleSwitch, setReadText, setHighlightedWords, setIsProcessi
 
     //Here is where the request will be sent to the backend
     try {
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/uploadfile`, formData);
+      const response = await axios.post('http://127.0.0.1:5000/uploadfile', formData);
 
       console.log("Made back from teh front");
       console.log(response);
