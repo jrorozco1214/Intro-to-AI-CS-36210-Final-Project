@@ -84,6 +84,154 @@ def extract_top_malicious_phrases(
 
     return selected
 
+MALICIOUS_PHRASE_GROUPS: list[dict[str, object]] = [
+    {
+        "name": "Arbitration & Class Action Waiver",
+        "triggers": [
+            "waive rights class",
+            "class action",
+            "binding arbitration",
+            "waive right",
+            "arbitration",
+        ],
+        "explanation": (
+            "The contract waives rights to legal arbitration or class action participation, "
+            "which can limit your ability to pursue collective or court remedies."
+        ),
+    },
+    {
+        "name": "Personal Data Sale or Sharing",
+        "triggers": [
+            "sell personal information",
+            "sell personal informomation",
+            "share personal data",
+            "third party advertisers",
+            "sell data",
+        ],
+        "explanation": (
+            "Potential risk of privacy invasion: the agreement may allow selling, licensing, "
+            "or sharing your personal information with third parties."
+        ),
+    },
+    {
+        "name": "Unilateral Terms & Non-Refundable Billing",
+        "triggers": [
+            "non refundable",
+            "any time",
+            "such changes",
+            "sole discretion",
+            "without notice",
+        ],
+        "explanation": (
+            "The agreement may permit unilateral changes, broad discretion, or non-refundable charges "
+            "with limited advance notice."
+        ),
+    },
+    {
+        "name": "Automatic Renewal & Cancellation Traps",
+        "triggers": [
+            "automatically renew",
+            "auto renew",
+            "renewal term",
+            "cancel before",
+            "prior to renewal",
+            "cancellation fee",
+        ],
+        "explanation": (
+            "The contract may automatically renew into a new paid term unless you cancel within a "
+            "specific window, or charge fees to cancel."
+        ),
+    },
+    {
+        "name": "Broad Liability & Indemnity Shifting",
+        "triggers": [
+            "indemnify and hold harmless",
+            "hold harmless",
+            "limitation of liability",
+            "consequential damages",
+            "indirect damages",
+            "maximum liability",
+        ],
+        "explanation": (
+            "You may be required to cover legal costs or damages for the other party, while their "
+            "financial liability to you is capped or excluded."
+        ),
+    },
+    {
+        "name": "Unilateral Modifications & Retroactive Changes",
+        "triggers": [
+            "modify these terms",
+            "amend this agreement",
+            "update these terms",
+            "revised terms",
+            "continued use constitutes",
+        ],
+        "explanation": (
+            "The provider may change terms or policies over time and treat continued use of the "
+            "service as your acceptance."
+        ),
+    },
+    {
+        "name": "Content Licensing & Intellectual Property Rights",
+        "triggers": [
+            "royalty free",
+            "perpetual license",
+            "irrevocable license",
+            "worldwide license",
+            "sublicense",
+            "assign this agreement",
+        ],
+        "explanation": (
+            "You could be granting broad, lasting rights to use or sublicense content or submissions, "
+            "or allowing the agreement to be transferred to another party without your consent."
+        ),
+    },
+    {
+        "name": "Account Suspension, Termination & Forfeiture",
+        "triggers": [
+            "suspend or terminate",
+            "terminate your account",
+            "forfeit",
+            "without refund",
+            "at any time without",
+        ],
+        "explanation": (
+            "Access to your account or services could be suspended or terminated abruptly, "
+            "potentially resulting in lost access or unrefunded balances."
+        ),
+    },
+    {
+        "name": "Governing Law & Distant Jurisdiction",
+        "triggers": [
+            "governing law",
+            "exclusive jurisdiction",
+            "venue shall be",
+            "laws of the state",
+            "courts of",
+        ],
+        "explanation": (
+            "Disputes may be governed by a specific state or country's laws and require filing "
+            "claims in a distant jurisdiction, increasing legal friction."
+        ),
+    }
+]
+
+
+def detect_grouped_malicious_findings(
+    text: str,
+    groups: list[dict[str, object]] = MALICIOUS_PHRASE_GROUPS,
+) -> list[tuple[str, list[str], str]]:
+    """Match cleaned text against phrase groups; return (group_name, matched_triggers, explanation)."""
+    normalized = " ".join(clean_text(text).split())
+    findings: list[tuple[str, list[str], str]] = []
+
+    for group in groups:
+        triggers = [clean_text(str(t)) for t in group["triggers"]]
+        matched = [t for t in triggers if t and t in normalized]
+        if matched:
+            findings.append((str(group["name"]), matched, str(group["explanation"])))
+
+    return findings
 
 def analyze_agreement(
     input_file: str | Path,
@@ -113,6 +261,7 @@ def analyze_agreement(
         para_probs=para_probs,
         top_n=20,
     )
+    grouped_findings = detect_grouped_malicious_findings(raw_text)
 
     lines = [
         f"Document: {Path(input_file).name}",
@@ -123,7 +272,17 @@ def analyze_agreement(
         "Top 20 Malicious Words/Phrases:",
         "Rank | Phrase | Weight | Contribution %",
         "-" * 52,
+        "Grouped Malicious Clause Findings:",
     ]
+    if grouped_findings:
+        for group_name, matched, explanation in grouped_findings:
+            lines.append(f"[{group_name}] Matched: {', '.join(matched)}")
+            lines.append(f"  -> {explanation}")
+            lines.append("")
+    else:
+        lines.append("No grouped malicious phrases detected.")
+
+    lines.append("-" * 52)
 
     for rank, (phrase, weight, pct) in enumerate(top_phrases, start=1):
         lines.append(f"{rank:2d}    {phrase}  {weight:+.4f}  {pct:.2f}%")
