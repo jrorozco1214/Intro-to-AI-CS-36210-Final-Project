@@ -30,19 +30,33 @@ def upload_file():
     print(results)
 
     headers = []
+    groupedClauses = []
     resultPhrases = []
+
+    insideGroupedClauses = False
 
     for i in range(len(results)):
 
-        if(i < 6):
+        if i < 6:
             headers.append(results[i])
+
+        elif "Grouped Malicious Clause Findings:" in results[i]:
+            insideGroupedClauses = True
+            groupedClauses.append(results[i])
+
+        elif insideGroupedClauses:
+            if "----------------------------------------------------" in results[i]:
+                insideGroupedClauses = False
+            else:
+                groupedClauses.append(results[i])
         else:
-            if(i != 6): resultPhrases.append(results[i])
+            resultPhrases.append(results[i])
             
 
     print("The header is: ")
     print(headers, '\n')
-    print(resultPhrases)
+    print(resultPhrases, '\n', '\n')
+    print(groupedClauses)
     
 
     # #the function call to pass the text
@@ -56,6 +70,7 @@ def upload_file():
 
     # return jsonify({"Found Words": convertedDate})
     return jsonify({"Headers of Results": headers,
+                    "Grouped Clauses": groupedClauses,
                     "Found Words": resultPhrases})
 
 if __name__ == "__main__":
