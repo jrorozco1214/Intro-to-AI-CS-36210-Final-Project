@@ -201,7 +201,7 @@ def main(rawText) -> None:
         rawText= rawText,
         model_path=str(DEFAULT_MODEL_PATH),
         output_file=str('output.txt'),
-        threshold=0.50,
+        threshold=0.60,
     )
 
     return resultLines
